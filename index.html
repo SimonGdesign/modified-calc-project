@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Student Calculator Pro - A powerful, responsive calculator with basic, scientific, and developer modes">
+    <meta name="theme-color" content="#667eea">
+    <title>🎓 Smart Student Calculator Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Floating Background Orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+    <div class="orb orb-3" aria-hidden="true"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Main Calculator Container -->
+    <main class="calculator" role="application" aria-label="Smart Student Calculator">
+        
+        <!-- Header -->
+        <h1 class="calculator-title">
+            <i class="fas fa-calculator" aria-hidden="true"></i> 
+            <span>Smart Calc Pro</span>
+        </h1>
+        
+        <!-- Tab Navigation -->
+        <div class="tabs" role="tablist" aria-label="Calculator modes">
+            <button class="tab-btn active" onclick="switchTab('basic', this)" role="tab" aria-selected="true" aria-controls="basic-panel" id="basic-tab">
+                <i class="fas fa-calculator" aria-hidden="true"></i>
+                <span>Basic</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('scientific', this)" role="tab" aria-selected="false" aria-controls="scientific-panel" id="scientific-tab">
+                <i class="fas fa-superscript" aria-hidden="true"></i>
+                <span>Scientific</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('developer', this)" role="tab" aria-selected="false" aria-controls="developer-panel" id="developer-tab">
+                <i class="fas fa-code" aria-hidden="true"></i>
+                <span>Developer</span>
+            </button>
+        </div>
+
+        <!-- Display Screen -->
+        <input 
+            type="text" 
+            id="display" 
+            placeholder="0" 
+            readonly
+            aria-label="Calculator display"
+            role="status"
+            aria-live="polite"
+        >
+        
+        <!-- History Log Area -->
+        <div id="history-log" class="history-box hidden" role="region" aria-label="Calculation history" aria-hidden="true">
+            <strong><i class="fas fa-clock" aria-hidden="true"></i> Recent:</strong>
+            <div id="history-content" aria-live="polite"></div>
+        </div>
+
+        <!-- ==================== BASIC MODE ==================== -->
+        <div id="basic-panel" class="panel active" role="tabpanel" aria-labelledby="basic-tab">
+            <div class="buttons" role="group" aria-label="Basic calculator buttons">
+                <!-- Row 1: Tools -->
+                <button class="tool-btn theme-btn" onclick="toggleTheme()" aria-label="Toggle dark and light theme">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                    <span class="btn-label">Theme</span>
+                </button>
+                <button class="tool-btn" onclick="showHistory()" aria-label="View calculation history">
+                    <i class="fas fa-history" aria-hidden="true"></i>
+                    <span class="btn-label">History</span>
+                </button>
+                <button class="tool-btn" onclick="calculateGPA()" aria-label="Calculate GPA">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    <span class="btn-label">GPA</span>
+                </button>
+                <button class="operator" onclick="clearDisplay()" aria-label="Clear all input">
+                    <span class="btn-symbol">AC</span>
+                </button>
+
+                <!-- Row 2 -->
+                <button onclick="appendToDisplay('7')" aria-label="Number 7"><span class="btn-text">7</span></button>
+                <button onclick="appendToDisplay('8')" aria-label="Number 8"><span class="btn-text">8</span></button>
+                <button onclick="appendToDisplay('9')" aria-label="Number 9"><span class="btn-text">9</span></button>
+                <button class="operator" onclick="appendToDisplay('/')" aria-label="Divide">
+                    <span class="btn-symbol">÷</span>
+                </button>
+
+                <!-- Row 3 -->
+                <button onclick="appendToDisplay('4')" aria-label="Number 4"><span class="btn-text">4</span></button>
+                <button onclick="appendToDisplay('5')" aria-label="Number 5"><span class="btn-text">5</span></button>
+                <button onclick="appendToDisplay('6')" aria-label="Number 6"><span class="btn-text">6</span></button>
+                <button class="operator" onclick="appendToDisplay('*')" aria-label="Multiply">
+                    <span class="btn-symbol">×</span>
+                </button>
+
+                <!-- Row 4 -->
+                <button onclick="appendToDisplay('1')" aria-label="Number 1"><span class="btn-text">1</span></button>
+                <button onclick="appendToDisplay('2')" aria-label="Number 2"><span class="btn-text">2</span></button>
+                <button onclick="appendToDisplay('3')" aria-label="Number 3"><span class="btn-text">3</span></button>
+                <button class="operator" onclick="appendToDisplay('-')" aria-label="Subtract">
+                    <span class="btn-symbol">−</span>
+                </button>
+
+                <!-- Row 5 -->
+                <button onclick="appendToDisplay('0')" aria-label="Number 0"><span class="btn-text">0</span></button>
+                <button onclick="appendToDisplay('.')" aria-label="Decimal point"><span class="btn-text">.</span></button>
+                <button class="equal-btn" onclick="calculate()" aria-label="Calculate result">
+                    <span class="btn-symbol">=</span>
+                </button>
+                <button class="operator" onclick="appendToDisplay('+')" aria-label="Add">
+                    <span class="btn-symbol">+</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== SCIENTIFIC MODE ==================== -->
+        <div id="scientific-panel" class="panel" role="tabpanel" aria-labelledby="scientific-tab">
+            <div class="buttons" role="group" aria-label="Scientific calculator buttons">
+                <!-- Row 1: Trigonometry -->
+                <button class="sci-btn" onclick="sciFunction('sin')" aria-label="Sine function">
+                    <span class="btn-text">sin</span>
+                </button>
+                <button class="sci-btn" onclick="sciFunction('cos')" aria-label="Cosine function">
+                    <span class="btn-text">cos</span>
+                </button>
+                <button class="sci-btn" onclick="sciFunction('tan')" aria-label="Tangent function">
+                    <span class="btn-text">tan</span>
+                </button>
+                <button class="operator" onclick="appendToDisplay('(')" aria-label="Left parenthesis">
+                    <span class="btn-symbol">(</span>
+                </button>
+
+                <!-- Row 2: Functions -->
+                <button class="sci-btn" onclick="sciFunction('log')" aria-label="Logarithm base 10">
+                    <span class="btn-text">log</span>
+                </button>
+                <button class="sci-btn" onclick="sciFunction('ln')" aria-label="Natural logarithm">
+                    <span class="btn-text">ln</span>
+                </button>
+                <button class="sci-btn" onclick="sciFunction('sqrt')" aria-label="Square root">
+                    <span class="btn-text">√</span>
+                </button>
+                <button class="operator" onclick="appendToDisplay(')')" aria-label="Right parenthesis">
+                    <span class="btn-symbol">)</span>
+                </button>
+
+                <!-- Row 3: Powers -->
+                <button class="sci-btn" onclick="sciFunction('square')" aria-label="Square">
+                    <span class="btn-text">x²</span>
+                </button>
+                <button class="sci-btn" onclick="sciFunction('cube')" aria-label="Cube">
+                    <span class="btn-text">x³</span>
+                </button>
+                <button class="sci-btn" onclick="sciFunction('pow')" aria-label="Power">
+                    <span class="btn-text">xʸ</span>
+                </button>
+                <button class="operator" onclick="appendToDisplay('/')" aria-label="Divide">
+                    <span class="btn-symbol">÷</span>
+                </button>
+
+                <!-- Row 4: Numbers -->
+                <button onclick="appendToDisplay('7')" aria-label="Number 7"><span class="btn-text">7</span></button>
+                <button onclick="appendToDisplay('8')" aria-label="Number 8"><span class="btn-text">8</span></button>
+                <button onclick="appendToDisplay('9')" aria-label="Number 9"><span class="btn-text">9</span></button>
+                <button class="operator" onclick="appendToDisplay('*')" aria-label="Multiply">
+                    <span class="btn-symbol">×</span>
+                </button>
+
+                <!-- Row 5 -->
+                <button onclick="appendToDisplay('4')" aria-label="Number 4"><span class="btn-text">4</span></button>
+                <button onclick="appendToDisplay('5')" aria-label="Number 5"><span class="btn-text">5</span></button>
+                <button onclick="appendToDisplay('6')" aria-label="Number 6"><span class="btn-text">6</span></button>
+                <button class="operator" onclick="appendToDisplay('-')" aria-label="Subtract">
+                    <span class="btn-symbol">−</span>
+                </button>
+
+                <!-- Row 6 -->
+                <button onclick="appendToDisplay('1')" aria-label="Number 1"><span class="btn-text">1</span></button>
+                <button onclick="appendToDisplay('2')" aria-label="Number 2"><span class="btn-text">2</span></button>
+                <button onclick="appendToDisplay('3')" aria-label="Number 3"><span class="btn-text">3</span></button>
+                <button class="operator" onclick="appendToDisplay('+')" aria-label="Add">
+                    <span class="btn-symbol">+</span>
+                </button>
+
+                <!-- Row 7 -->
+                <button onclick="appendToDisplay('0')" aria-label="Number 0"><span class="btn-text">0</span></button>
+                <button onclick="appendToDisplay('.')" aria-label="Decimal point"><span class="btn-text">.</span></button>
+                <button class="equal-btn" onclick="calculate()" aria-label="Calculate result">
+                    <span class="btn-symbol">=</span>
+                </button>
+                <button class="operator" onclick="backspace()" aria-label="Delete last character">
+                    <span class="btn-symbol">DEL</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== DEVELOPER MODE ==================== -->
+        <div id="developer-panel" class="panel" role="tabpanel" aria-labelledby="developer-tab">
+            
+            <!-- Base Converter -->
+            <div class="dev-section">
+                <h2><i class="fas fa-exchange-alt" aria-hidden="true"></i> Base Converter</h2>
+                <div class="dev-row">
+                    <label for="dev-input" class="sr-only">Number to convert</label>
+                    <input type="text" id="dev-input" placeholder="Enter number" aria-label="Number to convert">
+                </div>
+                <div class="dev-row">
+                    <label for="dev-from" class="sr-only">Convert from base</label>
+                    <select id="dev-from" aria-label="Convert from base">
+                        <option value="10">Decimal (10)</option>
+                        <option value="2">Binary (2)</option>
+                        <option value="16">Hex (16)</option>
+                        <option value="8">Octal (8)</option>
+                    </select>
+                    <span class="arrow" aria-hidden="true">→</span>
+                    <label for="dev-to" class="sr-only">Convert to base</label>
+                    <select id="dev-to" aria-label="Convert to base">
+                        <option value="2">Binary (2)</option>
+                        <option value="10">Decimal (10)</option>
+                        <option value="16">Hex (16)</option>
+                        <option value="8">Octal (8)</option>
+                    </select>
+                </div>
+                <button class="dev-btn" onclick="convertBase()" aria-label="Convert number">
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i> Convert
+                </button>
+                <div id="dev-result" class="dev-result" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- IP Subnet Calculator -->
+            <div class="dev-section">
+                <h2><i class="fas fa-network-wired" aria-hidden="true"></i> IP Subnet</h2>
+                <div class="dev-row">
+                    <label for="ip-input" class="sr-only">IP address</label>
+                    <input type="text" id="ip-input" placeholder="192.168.1.1" aria-label="IP address">
+                    <label for="cidr-input" class="sr-only">CIDR notation</label>
+                    <input type="number" id="cidr-input" placeholder="/24" min="1" max="32" aria-label="CIDR notation">
+                </div>
+                <button class="dev-btn" onclick="calculateSubnet()" aria-label="Calculate subnet">
+                    <i class="fas fa-calculator" aria-hidden="true"></i> Calculate
+                </button>
+                <div id="subnet-result" class="dev-result" role="status" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #ff6b6b;" aria-hidden="true"></i> for Students</p>
+        </footer>
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+/* General Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+/* Animated Background */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Calculator Container */
+.calculator {
+    /* Glass effect */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 25px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 
+        0 8px 32px 0 rgba(31, 38, 135, 0.37),
+        inset 0 0 100px rgba(255, 255, 255, 0.05);
+}
+
+/* Title */
+.calculator-title {
+    text-align: center;
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+}
+
+/* Tab Navigation */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tab-btn {
+    padding: clamp(8px, 2vw, 12px) clamp(10px, 3vw, 16px);
+    font-size: clamp(12px, 2.5vw, 14px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: rgba(102, 126, 234, 0.4);
+    border-color: rgba(102, 126, 234, 0.8);
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.tab-btn span {
+    display: inline-block;
+    margin-left: 6px;
+}
+
+/* Display Screen */
+#display {
+    width: 100%;
+    height: 60px;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 300;
+    text-align: right;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    
+    /* Glass display */
+    background: rgba(0, 0, 0, 0.2);
+    color: #fff;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+    outline: none;
+    word-break: break-all;
+    overflow: hidden;
+}
+
+#display::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* History Log Area */
+.history-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 12px;
+    max-height: 80px;
+    overflow-y: auto;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.history-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+.history-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    padding: clamp(12px, 3vw, 18px);
+    font-size: clamp(14px, 3vw, 18px);
+    font-weight: 500;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    min-height: 48px;
+    
+    /* Glass button effect */
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Operator Buttons */
+.operator {
+    background: rgba(255, 159, 67, 0.4);
+    border: 1px solid rgba(255, 159, 67, 0.5);
+}
+
+.operator:hover {
+    background: rgba(255, 159, 67, 0.6);
+}
+
+/* Equal Button */
+.equal-btn {
+    background: rgba(46, 204, 113, 0.4);
+    border: 1px solid rgba(46, 204, 113, 0.5);
+    grid-column: span 2;
+}
+
+.equal-btn:hover {
+    background: rgba(46, 204, 113, 0.6);
+}
+
+/* Tool Buttons (GPA, History, Theme) */
+.tool-btn {
+    background: rgba(84, 160, 255, 0.4);
+    border: 1px solid rgba(84, 160, 255, 0.5);
+    font-size: 11px;
+    padding: 12px;
+}
+
+.tool-btn:hover {
+    background: rgba(84, 160, 255, 0.6);
+}
+
+/* Clear Button */
+.operator[onclick="clearDisplay()"] {
+    background: rgba(255, 71, 87, 0.4);
+    border: 1px solid rgba(255, 71, 87, 0.5);
+}
+
+.operator[onclick="clearDisplay()"]:hover {
+    background: rgba(255, 71, 87, 0.6);
+}
+
+/* Scientific Calculator Buttons */
+.sci-btn {
+    background: rgba(155, 89, 182, 0.4);
+    border: 1px solid rgba(155, 89, 182, 0.5);
+    font-size: 12px;
+}
+
+.sci-btn:hover {
+    background: rgba(155, 89, 182, 0.6);
+}
+
+/* Panel Management */
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+/* Developer Mode Styles */
+.dev-section {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dev-section h2 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.dev-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.dev-row input,
+.dev-row select {
+    flex: 1;
+    min-width: 100px;
+}
+
+select, 
+input[type="text"], 
+input[type="number"] {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: clamp(12px, 2.5vw, 14px);
+}
+
+select::placeholder, 
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+select:focus, 
+input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Arrow styling for select divider */
+.arrow {
+    color: #fff;
+    align-self: center;
+    padding: 0 10px;
+}
+
+.dev-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    background: rgba(52, 211, 153, 0.4);
+    border: 1px solid rgba(52, 211, 153, 0.5);
+}
+
+.dev-btn:hover {
+    background: rgba(52, 211, 153, 0.6);
+}
+
+.dev-result {
+    margin-top: 10px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    word-break: break-all;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+/* ==================== DARK MODE STYLES ==================== */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+body.dark-mode .calculator {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode #display {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode button {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+body.dark-mode select,
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"] {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-mode select:focus,
+body.dark-mode input:focus {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 600px) {
+    .calculator {
+        width: 95%;
+        max-width: 320px;
+        padding: 20px;
+    }
+    
+    button {
+        padding: clamp(10px, 2.5vw, 15px);
+        font-size: clamp(12px, 2.5vw, 16px);
+        min-height: 44px;
+    }
+
+    #display {
+        height: 50px;
+        font-size: clamp(18px, 4vw, 24px);
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .tabs {
+        gap: 6px;
+    }
+
+    .tab-btn {
+        padding: clamp(6px, 1.5vw, 10px) clamp(8px, 2vw, 12px);
+        font-size: clamp(11px, 2vw, 13px);
+    }
+
+    .dev-section {
+        padding: 12px;
+    }
+
+    .dev-row {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    .calculator {
+        width: 100%;
+        padding: 15px;
+    }
+    
+    button {
+        padding: 10px;
+        font-size: 14px;
+        min-height: 40px;
+    }
+
+    #display {
+        height: 45px;
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    .calculator-title {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .buttons {
+        gap: 6px;
+    }
+
+    .tabs {
+        gap: 4px;
+    }
+
+    .tab-btn {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+
+    .tab-btn span {
+        display: none;
+    }
+
+    .history-box {
+        max-height: 60px;
+        font-size: 11px;
+    }
+
+    .dev-section {
+        padding: 10px;
+    }
+
+    .dev-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .dev-row input,
+    .dev-row select {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .arrow {
+        display: none;
+    }
+
+    .dev-btn {
+        font-size: 13px;
+        padding: 10px;
+    }
+}
+
+/* Landscape orientation */
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        min-height: auto;
+        padding: 5px;
+    }
+
+    .calculator {
+        padding: 15px;
+        max-width: 360px;
+    }
+
+    button {
+        padding: 10px;
+        min-height: 40px;
+    }
+
+    #display {
+        height: 40px;
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .calculator-title {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .buttons {
+        gap: 6px;
+    }
+
+    .tabs {
+        margin-bottom: 10px;
+    }
+
+    .history-box {
+        max-height: 50px;
+        margin-bottom: 10px;
+    }
+
+    .footer {
+        margin-top: 10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 320px) {
+    .calculator {
+        padding: 12px;
+    }
+
+    button {
+        padding: 8px;
+        font-size: 12px;
+        min-height: 36px;
+    }
+
+    #display {
+        height: 40px;
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .calculator-title {
+        font-size: 1rem;
+        margin-bottom: 12px;
+    }
+
+    .buttons {
+        gap: 5px;
+    }
+
+    .tool-btn {
+        font-size: 10px;
+        padding: 10px;
+    }
+}
